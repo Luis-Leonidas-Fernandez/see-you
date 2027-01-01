@@ -1,0 +1,18 @@
+# Target Platform Compatibility Matrix — Initial Proposal
+
+**Status:** target platforms are not supported platforms. Candidate versions and third-party evidence are not See You installation or execution results. No target has passed a See You check. This matrix supports [proposed requirements](initial-technical-requirements.md) and is based on the [technical audit](../research/cross-platform-technical-audit.md); it does not modify [ADR 0003](../adr/0003-future-dependency-management.md).
+
+## Validation vocabulary
+
+Record each state independently: **target**; **documented availability** for named versions; **package published**; **installation verified**; **execution verified**; **accelerator validated**. Published wheels and third-party CI cannot promote a target into a See You support claim. Where a stage is not checked, write `not verified`, not `pass`.
+
+| Target OS and architecture | Backend | Candidate Python / Torch | Published package evidence | See You state | Known limitations | Future validation |
+| --- | --- | --- | --- | --- | --- | --- |
+| macOS ARM64 | CPU | CPython 3.13 / Torch 2.10.0 | PyPI lists `torch-2.10.0-cp313-none-macosx_11_0_arm64.whl`. | Target; package published; install and execution **not verified**. | macOS version, full dependency resolution and operations need testing. | Recreate environment and run CPU check on a recorded Mac. |
+| macOS ARM64 | MPS | CPython 3.13 / Torch 2.10.0 | Same Torch wheel published; [MPS documentation](https://pytorch.org/docs/stable/notes/mps.html) describes the backend. | Target; install, execution and MPS **not verified**. | Wheel tag alone does not prove MPS availability, supported operations or memory fit. | Run the bounded check on the M4 Pro, record OS, Torch, device and results. |
+| Windows x86-64 | CPU | CPython 3.13 / Torch 2.10.0 | PyPI lists `torch-2.10.0-cp313-cp313-win_amd64.whl`. | Target; package published; install and execution **not verified**. | Package availability does not prove complete dependency resolution. | Clean setup and CPU check on a recorded Windows machine. |
+| Windows x86-64 | CUDA | CPython 3.13 / Torch 2.10.0 | [PyTorch 2.10.0 installation guidance](https://pytorch.org/get-started/previous-versions/) lists CUDA variants for Windows. | Target; install, execution and CUDA **not verified**. | Exact wheel/index, driver, GPU and operations need validation. | Clean setup and CUDA check with driver, GPU and runtime recorded. |
+| Linux x86-64 | CPU | CPython 3.13 / Torch 2.10.0 | PyPI lists `torch-2.10.0-cp313-cp313-manylinux_2_28_x86_64.whl`. | Target; package published; install and execution **not verified**. | The wheel tag requires glibc 2.28+; distribution and remaining dependencies matter. | Clean setup and CPU check on a recorded Linux distribution. |
+| Linux x86-64 | CUDA | CPython 3.13 / Torch 2.10.0 | [PyTorch 2.10.0 installation guidance](https://pytorch.org/get-started/previous-versions/) lists CUDA variants for Linux. | Target; install, execution and CUDA **not verified**. | Exact wheel/index, driver, GPU, glibc and operations need validation. | Clean setup and CUDA check with driver, GPU and runtime recorded. |
+
+The wheel examples are listed by [PyPI](https://pypi.org/project/torch/2.10.0/#files); they are not prescriptions or final Python/PyTorch versions. macOS wheel minimum and MPS runtime requirements are separate questions. Third-party workflow successes in the [audit](../research/cross-platform-technical-audit.md) do not validate See You. A future support claim needs dated evidence of the actual checks, including skips, limitations and the exact environment; no result is inferred from this table.
