@@ -29,3 +29,7 @@ The experiment record specifies the question, procedure, and evidence; the resea
 ## Verification and evidence
 
 Unit tests check isolated behavior; integration tests check collaborating components; smoke tests check a minimal end-to-end path using small or synthetic data. Scientific experiments evaluate a research hypothesis against an appropriate baseline. Passing software tests alone does not establish predictive capability. No test infrastructure or experiment manager is implemented yet.
+
+## Cross-platform environment design
+
+The [phase 2 Python environment design](python-environment-design.md) is documentarily closed by user approval. Its configuration examples and candidate versions remain unvalidated; no environment, platform or accelerator has been implemented or validated, and phase 3 requires separate authorization.

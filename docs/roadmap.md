@@ -29,6 +29,16 @@ This plan is separate from the scientific and architecture-selection roadmap abo
 | --- | --- | --- |
 | 0 — Research consolidation | **Closed** | [Literature review](research/cross-platform-literature-review.md) and [technical audit](research/cross-platform-technical-audit.md), with access limitations preserved. |
 | 1 — Initial technical requirements | **Closed** | [Approved requirements](requirements/initial-technical-requirements.md), including scientific reproducibility and an E00-independent future infrastructure check, and [compatibility matrix](requirements/platform-compatibility-matrix.md). |
-| 2 — Python environment design | **Pending user authorization** | Not started. |
+| 2 — Python environment design | **Closed documentarily** | [Python environment design](architecture/python-environment-design.md); approved as a design, not implemented or validated. |
+| 3 — Python environment implementation | **Not started** | Requires phase-2 closure and explicit authorization. |
+| 4 — Hardware abstraction | **Not started** | Device contract after the environment foundation. |
+| 5 — Minimal infrastructure experiment | **Not started** | Independent of E00; follows the device contract. |
+| 6 — Cross-platform testing | **Not started** | Requires the minimal check and access to actual targets. |
+| 7 — Scientific reproducibility | **Not started** | Requires evidence and experiment traceability checks. |
+| 8 — Collaborator onboarding | **Not started** | Requires reviewed setup evidence and instructions. |
 
-Non-blocking observations for phase 2: distinguish conceptual requirement relationships from implementation dependencies and execution order for the RF-001/RNF-002 and RF-002/RF-003 cycles. Python 3.13 and PyTorch 2.10.0 remain candidates, not final versions; avoid speculative dependencies. Installation, dependency resolution, CPU execution, MPS, CUDA and cross-platform checks remain unvalidated. No target is currently declared supported.
+The design distinguishes conceptual requirement relationships from implementation dependencies and execution order for the RF-001/RNF-002 and RF-002/RF-003 cycles. Python, PyTorch, pytest, uv and CUDA 12.8 remain candidates, not validated final versions; avoid speculative dependencies. A single lockfile remains a hypothesis to verify in phase 3. Installation profiles require evidence of the packages actually resolved and installed; declared extras or a successful bare sync are insufficient. Installation, dependency resolution, CPU execution, MPS, CUDA and cross-platform checks remain unvalidated. No target is currently declared supported. Infrastructure phases 3–8 and their review gates are in the design; none has started, and phase 3 requires explicit user authorization despite phase-2 closure.
+
+### Cross-cutting research — software-engineering standards
+
+Investigate applicable software-engineering standards as a separate, cross-cutting research task. Its scope, sources and outcomes require a future bounded investigation and review; it does not reopen phases 0 or 1, authorize implementation, or alter the scientific roadmap.
