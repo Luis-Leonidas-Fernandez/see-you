@@ -35,3 +35,8 @@ Use this log for learning and pending decisions. Keep each experiment's protocol
 - **Decision:** The user approved the [Python environment design](architecture/python-environment-design.md): uv, one dependency declaration, initial PyTorch and pytest, CPU default, explicit MPS/CUDA without silent fallback, installation profiles and incomplete-installation detection, and device-independent scientific logic. `package = false` is initially accepted, subject to later packaging review. The 14 approved requirements and infrastructure phases 3–8 remain unchanged.
 - **Limitations:** Python, PyTorch, pytest, uv and CUDA 12.8 are candidates pending validation. The single-lock hypothesis must be checked during phase 3, and installation profiles require evidence of packages actually resolved and installed. No platform or accelerator is supported or validated yet.
 - **Next:** Phase 3 requires separate user authorization. Software-engineering standards research remains an independent cross-cutting task; the scientific roadmap and E00 remain separate. No dependency resolution, installation, code implementation or experiment was performed.
+
+## 2027-01-01 — Engineering standards research completed
+
+- **Decision:** The user approved [Engineering Standards v1.0](engineering/engineering-standards.md), including its 41 rules and correspondence with R01–R40. Application follows each rule's scope, classification and timing; conditional rules apply when their condition is met, subject to authorized exceptions.
+- **Scope:** The independent, cross-cutting software-engineering research is complete. Approval does not alter the ADRs or the 14 approved technical requirements, authorize phase 3, or imply that tools were installed or experiments executed.

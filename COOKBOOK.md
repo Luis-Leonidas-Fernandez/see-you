@@ -14,3 +14,5 @@ The repository is currently documentation-only. No environment installation, dat
 ## Future environment
 
 Consider `uv` when the first concrete Python functionality needs a reproducible environment. The conditions and verification required before adoption are documented in [ADR 0003](docs/adr/0003-future-dependency-management.md). No dependencies or lockfile are provided yet.
+
+The [engineering standards](docs/engineering/engineering-standards.md) are approved and apply according to their scope, classification and timing. Their approval does not authorize beginning phase 3.

@@ -41,4 +41,4 @@ The design distinguishes conceptual requirement relationships from implementatio
 
 ### Cross-cutting research — software-engineering standards
 
-Investigate applicable software-engineering standards as a separate, cross-cutting research task. Its scope, sources and outcomes require a future bounded investigation and review; it does not reopen phases 0 or 1, authorize implementation, or alter the scientific roadmap.
+The separate, cross-cutting research is complete. The user approved [Engineering Standards v1.0](engineering/engineering-standards.md) on 2027-01-01. The standards apply according to their scope, classification and timing; their approval does not reopen phases 0 or 1, authorize phase 3, or alter the scientific roadmap.

@@ -8,3 +8,5 @@
 - Distinguish software tests from scientific evaluation. Future smoke tests should use small or synthetic data and avoid lengthy training.
 - Do not download datasets or models, add dependencies without justification, delete existing files without authorization, publish changes, or commit automatically.
 - Preserve the README banner and visual identity. Follow the project's existing English-language documentation convention.
+
+The [engineering standards](docs/engineering/engineering-standards.md) are approved and apply according to their scope, classification and timing; the working rules above and existing ADRs remain authoritative.
