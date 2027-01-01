@@ -1,6 +1,6 @@
-# Target Platform Compatibility Matrix — Initial Proposal
+# Target Platform Compatibility Matrix
 
-**Status:** target platforms are not supported platforms. Candidate versions and third-party evidence are not See You installation or execution results. No target has passed a See You check. This matrix supports [proposed requirements](initial-technical-requirements.md) and is based on the [technical audit](../research/cross-platform-technical-audit.md); it does not modify [ADR 0003](../adr/0003-future-dependency-management.md).
+**Status:** the user approved this matrix as a documentary planning baseline on 2027-01-01; no platform or accelerator has been implemented or validated by that approval. Target platforms are not supported platforms. Candidate versions and third-party evidence are not See You installation or execution results. No target has passed a See You check. This matrix supports the [approved requirements](initial-technical-requirements.md) and is based on the [technical audit](../research/cross-platform-technical-audit.md); it does not modify [ADR 0003](../adr/0003-future-dependency-management.md).
 
 ## Validation vocabulary
 

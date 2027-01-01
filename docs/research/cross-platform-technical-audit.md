@@ -1,12 +1,23 @@
 # Cross-Platform Infrastructure: Technical Audit
 
-**Status:** phase 0 evidence snapshot. Platform targets and candidate versions are not support claims. No See You package was installed and no tests, neural training or accelerator validation were executed. See the [literature review](cross-platform-literature-review.md), [proposed requirements](../requirements/initial-technical-requirements.md), and [compatibility matrix](../requirements/platform-compatibility-matrix.md).
+**Status:** phase 0 closed by user approval on 2027-01-01; this remains an evidence snapshot, not a platform support claim. No See You package was installed and no tests, neural training or accelerator validation were executed. See the [literature review](cross-platform-literature-review.md), [approved requirements](../requirements/initial-technical-requirements.md), and [compatibility matrix](../requirements/platform-compatibility-matrix.md).
 
 ## Source traceability
 
 The four revisions below were resolved through read-only GitHub metadata; cited files were inspected at those revisions. This corrects an earlier investigation that could only access mutable `main` views. The references describe third-party projects, not See You's environment.
 
 On 2027-01-01, a further anonymous `git ls-remote <public HTTPS URL> HEAD` was attempted for each of the four repositories, with interactive prompts and credential helpers disabled. All four returned exit 128 because `github.com` could not be resolved from the command environment. Consequently, **current remote HEAD was not independently verified by Git**; the previously resolved immutable revisions below are historical audit boundaries, not claims about current branch tips. The read-only GitHub connector subsequently returned the first four lines and blob identity for one file at each of those exact revisions: B022 `pyproject.toml`, Ultralytics `.github/workflows/ci.yml`, B041 `pyproject.toml`, and B008 `pyproject.toml`. This confirms those exact revision/path references were accessible through that connector; it does not re-audit complete files or establish current HEAD. No repository was cloned.
+
+### Independent comparison reported by the user
+
+The user reported an independent GitHub connector comparison performed on **2027-01-01** between each revision below and its repository's `main`: `status: identical`, `ahead_by: 0`, `behind_by: 0` in all four cases. This record preserves that externally obtained result as reported; the comparison was not repeated during closure. The links are live comparisons against mutable `main`, not immutable receipts, and may later show a different result. The DNS failure of the separate `git ls-remote` attempt above remains unchanged and was not a successful Git verification.
+
+| Repository | Reported revision | GitHub comparison |
+| --- | --- | --- |
+| rasbt/reasoning-from-scratch | `17f2add470e11508ade0845d4397009bc1aa298d` | [Revision to main](https://github.com/rasbt/reasoning-from-scratch/compare/17f2add470e11508ade0845d4397009bc1aa298d...main) |
+| ultralytics/ultralytics | `7dae99be982be0a57a6472e5677d9f82a01cdadf` | [Revision to main](https://github.com/ultralytics/ultralytics/compare/7dae99be982be0a57a6472e5677d9f82a01cdadf...main) |
+| deep-learning-with-pytorch/dlwpt-code-2e | `d220a257c3f8b8800c8980355400f544f0a9fd44` | [Revision to main](https://github.com/deep-learning-with-pytorch/dlwpt-code-2e/compare/d220a257c3f8b8800c8980355400f544f0a9fd44...main) |
+| PacktPublishing/LLM-Engineers-Handbook | `28a1ca0cfaaafb6fcccbc872cfe2487dc1185bc8` | [Revision to main](https://github.com/PacktPublishing/LLM-Engineers-Handbook/compare/28a1ca0cfaaafb6fcccbc872cfe2487dc1185bc8...main) |
 
 | Source | Verified revision and files | Relevant observation | Limit |
 | --- | --- | --- | --- |
@@ -33,7 +44,7 @@ Official guidance: [Python venv](https://docs.python.org/3/library/venv.html) de
 
 | Question | Status | Consequence |
 | --- | --- | --- |
-| Source identity and immutable links for four priority repositories | Previously resolved for the listed revisions; one file per revision re-accessed. | `git ls-remote` could not resolve GitHub, so current remote HEAD is unverified. Later upstream changes require a new revision audit. |
+| Source identity and immutable links for four priority repositories | Previously resolved for the listed revisions; one file per revision re-accessed. User reports identical GitHub comparisons with `main` on 2027-01-01. | `git ls-remote` could not resolve GitHub; the reported comparison is time-bound and current remote HEAD has not been rechecked during closure. |
 | B022 macOS/Windows workflow content and third-party run conclusions | Observed for the pinned revision. | Expensive cases were skipped; accelerator and actual runner architecture are not established. |
 | Third-party CPU/GPU separation | Observed in pinned Ultralytics workflow and run. | Not evidence of See You support or MPS validation. |
 | Candidate PyTorch wheels | Published for the exact Python 3.13/Torch 2.10.0 combinations in the matrix. | No install, execution, full dependency resolution or accelerator test was performed. |
