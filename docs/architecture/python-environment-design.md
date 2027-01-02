@@ -2,7 +2,7 @@
 
 **Status:** phase 2 documentarily closed by user approval on 2027-01-01. This approval covers the design, not an implemented environment, successful dependency resolution or authorization to start phase 3. The user accepted uv, one dependency declaration, CPU as the default runtime device, explicit MPS/CUDA without silent fallback, differentiated installation profiles with incomplete-installation detection, model/device separation, initial PyTorch and pytest only, `package = false` subject to later packaging review, and a smoke check independent of E00. The [14 approved requirements](../requirements/initial-technical-requirements.md) and [ADRs 0001–0004](README.md) remain unchanged.
 
-## Version proposal and evidence
+## Historical phase-2 version proposal and evidence
 
 | Component | First implementation candidate | Rationale | Validation state |
 | --- | --- | --- | --- |
@@ -12,6 +12,8 @@
 | uv | `0.9.18` | Concrete first candidate published on [PyPI](https://pypi.org/project/uv/0.9.18/); versions and behavior should be recorded for every lock operation. | Not run here; verify feature support, security and the exact version before phase 3. Current documentation may describe newer uv behavior. |
 
 These are recommended starting points, not supported or validated versions. No dependency is selected for a scientific model, dataset or visualization. If security, package availability, license, resolver behavior or compatibility checks make a candidate unsuitable, stop and present the evidence before substituting it.
+
+The remaining phase-2 draft and future-tense checks below are preserved as historical design, not current setup instructions. The phase-3 update at the end supersedes their environment implementation status.
 
 ## Dependency and packaging draft
 
@@ -131,3 +133,11 @@ RF-001/RNF-002 and RF-002/RF-003 are conceptual and acceptance relationships, no
 | **8 — Collaborator onboarding** | After evidence and instructions exist: prepare and review reproducible onboarding for contributors on claimed supported targets. | A collaborator walkthrough identifies prerequisites, successful checks and unvalidated combinations without copying another machine's virtual environment. |
 
 The phase numbers preserve the infrastructure scope supplied by the user; they are **not authorization** to start subsequent phases. Research on software-engineering standards is a separate cross-cutting task, not a renumbered infrastructure phase and not a change to closed phases 0 or 1. Phase 2 has been documentarily closed, but phase 3 still requires explicit user authorization, verification of candidate tool versions and security status, identification of the clean resolution/installation environment, and a plan to inspect the single-lock CPU/CUDA/macOS behavior before treating any configuration as valid. If the lock cannot be resolved without modifying existing state, or any variant maps to the wrong source, stop and report evidence; no automatic provider, version or backend substitution.
+
+## Phase 3 implementation update — closed within approved scope
+
+The human explicitly approved evaluating and then adopting **uv 0.13.11 + Python 3.13.18**, subject to isolated executable validation. The historical candidates above remain part of the phase-2 record; they were not silently replaced. The range stays `>=3.13,<3.14`. Official [uv advisories](https://github.com/astral-sh/uv/security/advisories) placed candidate 0.9.18 and initially installed 0.13.0 in affected ranges; 0.13.11 was outside the returned affected ranges, not a guarantee of absence of vulnerabilities. The [uv release](https://github.com/astral-sh/uv/releases/tag/0.13.11) supplies the approved [Python release](https://www.python.org/downloads/release/python-31318/). The acquired uv artifact's SHA256 was verified before isolated execution (task log L3).
+
+One `pyproject.toml`, `.python-version` and `uv.lock` now implement the design, with `package = false`, pytest's development import path, Torch 2.10.0 and dev pytest 9.0.2. Explicit mutually exclusive cpu/cu128 profiles and public setup/non-repairing checks reject invalid inputs. PyPI supplies macOS Torch and other dependencies; explicit official PyTorch cpu/cu128 indexes supply the Windows/Linux variants. Lock source/hash inspection is not proof of installed provenance or accelerator function.
+
+The [cookbook](../../COOKBOOK.md) owns installation instructions; the [validation record](phase-3-validation.md) owns executed commands, failures, two clean local recreations and the requirement/standards audit. Local macOS ARM64 CPU installation/import evidence does not validate numerical execution, MPS, CUDA, Windows or Linux. The universal lock resolved, but installation across all targets remains unproven. Independent verification passed, including seven tests and the equivalent-path correction. The human formally approved bounded phase-3 closure in task L7; the applicable standards audit is recorded in the validation record. Local clean recreations used available cache, not a cold cache. Full requirements with later acceptance criteria remain open. No device abstraction, tensor smoke check, E00 or phases 4–8 were implemented.

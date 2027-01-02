@@ -28,7 +28,7 @@ As concrete research needs arise, the target architecture will separate offline 
 - `data/`: provenance-aware separation of raw, interim, and processed data.
 - `src/see_you/`: future source code for a modular monolith.
 - `experiments/`: individually documented experiments; `E00/` is planned, not executed.
-- `tests/`: future automated tests.
+- `tests/`: automated environment setup checks.
 - `runs/`: local experiment outputs, excluded from version control.
 
 ## Method
@@ -37,4 +37,6 @@ Study the underlying concepts first; formulate a question or hypothesis; design 
 
 ## Initial status and constraints
 
-The project contains documentation and placeholder directories only. No dataset, model, training code, or dependencies are included. Development targets a MacBook Pro M4 Pro with 24 GB of unified memory; experiment design must account for this finite shared memory budget. Dependency management and accelerator compatibility will be verified when implementation requires them.
+Phase 3's minimal Python environment is closed within its approved bounded scope by explicit human approval (task L7). It uses uv 0.13.11, Python 3.13.18, PyTorch 2.10.0 and pytest 9.0.2. See the [cookbook](COOKBOOK.md) for setup and the [validation record](docs/architecture/phase-3-validation.md) for evidence and open requirements.
+
+Two clean macOS ARM64 CPU installations and imports passed on the M4 Pro (24 GB); this is not CPU numerical execution, full platform support, or MPS/CUDA validation. Independent verification passed; seven automated tests and the equivalent-path correction are recorded in the validation record. Local recreations used available cache, not a cold-cache install. One lockfile serves the explicit mutually exclusive `cpu`/`cu128` profiles. No dataset, model or training code is included; phases 4–8 have not started. Future experiment design must respect the machine's finite shared memory budget.
