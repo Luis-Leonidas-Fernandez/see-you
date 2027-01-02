@@ -41,3 +41,28 @@ Only when dependency changes are authorized, run `uv lock` using the pinned Pyth
 Local evidence so far: uv 0.13.11 resolved 37 lock records and `uv lock --check` passed. macOS ARM64 CPU sync installed 15 distributions with Python 3.13.18. The public `setup --profile cpu` also created a new isolated environment and passed its no-sync preflight; the six-test suite passed there. Torch import emitted a missing-NumPy warning but succeeded; no dependency was added to suppress it. Controlled CLI probes cover rejection and build/version checks, not actual Windows/Linux execution. This is not the final two-install inventory comparison, scientific evaluation, numerical execution, or Windows/Linux/MPS/CUDA validation. No phase closure or support claim follows from resolution alone.
 
 See the [environment design](docs/architecture/python-environment-design.md), [ADR 0003](docs/adr/0003-future-dependency-management.md), and [engineering standards](docs/engineering/engineering-standards.md) for responsibility boundaries. Device selection, accelerator probes and tensor smoke tests belong to later phases.
+
+
+## Infrastructure smoke (phase 5)
+
+Phase 5 is formally closed within its approved bounded scope by human approval.
+The [canonical closure record](docs/architecture/infrastructure-smoke.md#formal-bounded-closure) owns the decision, evidence and remaining limitations.
+Use the existing checked CPU-profile environment; do not sync or install for this check.
+From the repository root (the project is not installed), CPU is the default:
+
+```sh
+PYTHONPATH=src UV_OFFLINE=1 uv run --locked --no-sync python -m see_you.infrastructure
+PYTHONPATH=src UV_OFFLINE=1 uv run --locked --no-sync python -m see_you.infrastructure --device mps
+```
+
+Use verified uv 0.13.11 on PATH as required above. The validation record identifies
+the approved absolute executable used for local receipts; it is not an installation prerequisite.
+`--device cpu`, `mps`, `cuda` or `cuda:N` delegates to the approved selector.
+Unavailable/invalid selection or numerical failure returns 1 with JSON stdout and
+`error: ...` stderr; missing option value returns 2. Success returns 0 with
+`passed: true` and per-tensor results; inspect JSON, not only selection.
+`--help` prints conventional text help. Do not enable/unset MPS flags to bypass policy.
+CUDA is prepared but unvalidated on real hardware. No benchmark or scientific result
+is implied. [Design, fixed numerical proof, exact verification commands and receipts](docs/architecture/infrastructure-smoke.md)
+own evidence and limitations. The existing documented full pytest command runs all tests;
+append `tests/test_infrastructure.py` for focused checks with the same approved runner.
